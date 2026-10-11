@@ -24,10 +24,8 @@ WORKDIR /code
 COPY pyproject.toml uv.lock ./
 # パッケージ実体も置いて uv がプロジェクトを認識できるようにする
 COPY video_voice_masking ./video_voice_masking
-# pyproject からロックを生成（ローカルの uv.lock を使いつつ不整合を防ぐ）
-RUN uv lock
 # ロックに従って依存を同期（アプリ本体のインストールは行わない）
-RUN uv sync --no-install-project
+RUN uv sync --locked --no-install-project
 ENV PATH="/code/.venv/bin:${PATH}"
 
 # コードのコピー

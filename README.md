@@ -10,6 +10,17 @@ Composeプロジェクト・サービス・イメージ・コンテナの名称�
 - `docker-compose.yml` で `video-voice-masking` サービスに `mem_limit: 12g` を設定済みです。
 - Docker Desktop を利用している場合、アプリ全体のメモリ上限が低いとコンテナ内で `rc=-9`（OOM Kill）が発生します。
 - Docker Desktop -> Settings -> Resources -> Memory を `8GB以上（推奨12GB）` に設定してください。
+- Rancher Desktop の場合は、ホストで `rdctl set --virtual-machine.memory-in-gb 12` を実行します。設定反映時にバックエンドが再起動し、他のコンテナも一時停止します。
+- `mem_limit` はコンテナの上限であり、Docker VM のメモリ割り当てを増やす設定ではありません。VM・他のコンテナの使用分も考慮してください。
+- ホストで `docker info --format '{{.MemTotal}}'` を実行すると、Docker が利用できるメモリ量（バイト）を確認できます。
+
+### 依存パッケージのビルド
+
+- `sphn` が内包する Opus のビルド設定と CMake 4 の非互換を避けるため、`pyproject.toml` のビルド依存を `cmake<4` に制限しています。
+- PyTorch と TorchAudio は互換性のある `2.2.2` に揃えています。片方だけを更新すると共有ライブラリの読み込みに失敗する場合があります。
+- Docker ビルドは `uv sync --locked` でロックファイルに従います。依存を変更したら、先にプロジェクトのルートで `uv lock` を実行して `uv.lock` も更新してください。
+
+### 起動と処理
 
 1. コンテナの起動
 

@@ -12,8 +12,9 @@ dependencies = [
     "pydantic",
     "numpy",
     "soundfile",
-    "torch",
-    "torchaudio",
+    # TorchAudio のネイティブ拡張を PyTorch と同じリリースに揃える。
+    "torch==2.2.2",
+    "torchaudio==2.2.2",
     "demucs",
     "diffq",
     "torchcodec",
@@ -29,5 +30,7 @@ build-backend = "hatchling.build"
 dev = []
 
 [tool.uv]
+# sphn が内包する Opus の古い CMake 設定は CMake 4 でビルドできない。
+build-constraint-dependencies = ["cmake<4"]
 # パッケージを持たない構成のため、名前に対応するモジュールを探しに行かないよう明示します。
 package = false
