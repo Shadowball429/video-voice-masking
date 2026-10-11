@@ -1,7 +1,7 @@
 [project]
-name = "docker_python"
+name = "video-voice-masking"
 version = "0.1.0"
-description = "Template for python docker-compose build"
+description = "Remove voice chat from game videos using Demucs"
 readme = "README.md"
 requires-python = ">=3.12"
 # uv で解決する依存。追加したら uv lock を再実行する

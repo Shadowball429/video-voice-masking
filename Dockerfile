@@ -23,7 +23,7 @@ WORKDIR /code
 # プロジェクト設定とロックファイルを先に配置し、依存解決だけ先行させる
 COPY pyproject.toml uv.lock ./
 # パッケージ実体も置いて uv がプロジェクトを認識できるようにする
-COPY docker_python ./docker_python
+COPY video_voice_masking ./video_voice_masking
 # pyproject からロックを生成（ローカルの uv.lock を使いつつ不整合を防ぐ）
 RUN uv lock
 # ロックに従って依存を同期（アプリ本体のインストールは行わない）

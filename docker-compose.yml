@@ -1,9 +1,11 @@
+name: video-voice-masking
+
 services:
-  python3:
+  video-voice-masking:
     restart: always
     build: .
-    image: hogehoge
-    container_name: 'python3'
+    image: video-voice-masking
+    container_name: video-voice-masking
     working_dir: '/root/'
     mem_limit: 12g
     shm_size: 2g

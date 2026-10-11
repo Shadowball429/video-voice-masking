@@ -1,10 +1,13 @@
-# docker-python
+# video-voice-masking
+
+Demucsを使ってゲーム動画からボイスチャット音声を除去するツールです。
+Composeプロジェクト・サービス・イメージ・コンテナの名称は `video-voice-masking` です。
 
 ## 実行環境のセットアップ
 
 ### メモリ設定（Demucs実行前に必須）
 
-- `docker-compose.yml` で `python3` サービスに `mem_limit: 8g` を設定済みです。
+- `docker-compose.yml` で `video-voice-masking` サービスに `mem_limit: 12g` を設定済みです。
 - Docker Desktop を利用している場合、アプリ全体のメモリ上限が低いとコンテナ内で `rc=-9`（OOM Kill）が発生します。
 - Docker Desktop -> Settings -> Resources -> Memory を `8GB以上（推奨12GB）` に設定してください。
 
@@ -14,7 +17,7 @@
     docker-compose up -d --build
     ```
 
-    起動時に `uv run python -m opt.cli` が自動実行され、`opt/input/*.mp4` が処理されます。
+    起動後、コンテナは待機状態になります。以下の手順で `opt/input/*.mp4` を手動で処理します。
 
 1. 作られたイメージの確認
 
@@ -35,7 +38,7 @@
 1. コンテナへの接続
 
     ```bash
-    docker-compose exec python3 bash
+    docker-compose exec video-voice-masking bash
     ```
 
 1. 実行環境の確認
@@ -50,16 +53,16 @@
     - ボイス除去ツール
 
         1) 入力動画を `opt/input/*.mp4` に配置する。
-        1) 起動時に自動実行される（`docker-compose up -d --build`）。
+        1) コンテナを起動する。
 
         ```bash
         docker-compose up -d --build
         ```
 
-        1) 手動で再実行する場合
+        1) ボイス除去処理を実行する（再実行も同じコマンド）。
 
         ```bash
-        docker-compose exec python3 uv run python -m opt.cli
+        docker-compose exec video-voice-masking uv run python -m opt.cli
         ```
 
         `rc=-9` が出る場合は、次を実行してコンテナを再作成してから再実行してください。
@@ -67,7 +70,7 @@
         ```bash
         docker-compose down
         docker-compose up -d --build
-        docker-compose exec python3 uv run python -m opt.cli
+        docker-compose exec video-voice-masking uv run python -m opt.cli
         ```
 
         補足:
@@ -113,37 +116,13 @@
 1. イメージの削除
 
     ```bash
-    docker image rm hogehoge
+    docker image rm video-voice-masking
     ```
 
     以下のコマンドを実行して表示されるイメージがなければ成功。
 
     ```bash
     docker image ls
-    ```
-
-## このリポジトリをベースに新しくリポジトリを作成する手順
-
-1. 新しいリポジトリを作成する
-
-1. 外部クローンURLを使用して、外部リポジトリの"ベア"クローンを作成する。 これはデータの完全なコピーだが、ファイル編集のためのワーキングディレクトリはコピーされず、古いデータすべてのクリーンな新しいエクスポートが作成される。bash
-
-    ```bash
-    git clone --bare https://github.com/Shadowball429/docker-python.git
-    ```
-
-1. "mirror"オプションを使用して、ローカルにクローンされたリポジトリを GitHub にプッシュする。インポートされたリポジトリには、ブランチやタグなどすべての参照がコピーされる。
-
-    ```bash
-    cd REPO.git
-    git push --mirror https://github.com/***/~~~.git
-    ```
-
-1. 一時ローカルリポジトリを削除する。
-
-    ```bash
-    cd ..
-    rm -r -Force docker-python.git
     ```
 
 ## 参考文献
