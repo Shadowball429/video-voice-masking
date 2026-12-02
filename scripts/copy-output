@@ -1,0 +1,32 @@
+#!/bin/zsh -ef
+root=${0:A:h:h}
+dest=''
+if [[ -f "$root/.env" ]]; then
+  dest=$(sed -n 's/^VIDEO_COPY_DEST=//p' "$root/.env")
+fi
+if [[ "$dest" != /* || ! -d "$dest" ]]; then
+  print -u2 'コピー先を確認してください。.env の VIDEO_COPY_DEST に既存ディレクトリの絶対パスを指定してください。'
+  exit 1
+fi
+
+files=("$root"/opt/output/*.mp4(N.))
+print "対象ファイル ${#files} 件"
+temp=''
+trap 'if [[ -n "$temp" ]]; then rm -f -- "$temp"; fi' EXIT
+trap 'exit 1' HUP INT TERM
+for source in "${files[@]}"; do
+  target="$dest/${source:t}"
+  if [[ -d "$target" ]]; then
+    print -u2 "同名のディレクトリがあります: $target"
+    exit 1
+  fi
+  if [[ -f "$target" ]] && cmp -s "$source" "$target"; then
+    print -r -- "スキップ: ${source:t}"
+    continue
+  fi
+  temp=$(mktemp "$dest/.copy-output.XXXXXXXX")
+  cp "$source" "$temp"
+  mv -f "$temp" "$target"
+  temp=''
+  print -r -- "コピー完了: ${source:t}"
+done
