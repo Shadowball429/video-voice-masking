@@ -17,7 +17,6 @@ dependencies = [
     "torchaudio==2.2.2",
     "demucs",
     "diffq",
-    "torchcodec",
 ]
 
 [build-system]
