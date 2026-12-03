@@ -52,8 +52,8 @@ owner: docker-python
 **検証、作業、最終確認など、あらゆる場面で python コマンドを実行する場合、このワークスペースで定義している Docker コンテナの中で実行すること。**
 
 - ホスト上で直接 `python` / `python3` / `pytest` などを実行しない
-- コンテナは [`docker-compose.yml`](docker-compose.yml) の `python3` サービスとして定義されている
-- 実行例: `docker compose exec python3 python -m pytest`
+- コンテナは [`docker-compose.yml`](docker-compose.yml) の `video-voice-masking` サービスとして定義されている
+- 実行例: `docker compose exec video-voice-masking python --version`
 
 ## ルール 6: コマンドは単純な1コマンドで実行する
 
@@ -64,7 +64,7 @@ Bob は複合コマンドを要素ごとに分解し、自動承認、自動実�
 - `&&`、`;`、`|`、ヒアドキュメント（`<<'EOF'`）、`for` ループ、サブシェルを使わない
 - 複数の処理が必要な場合は、コマンドを分けて1回ずつ実行する
 - ファイルの作成や編集は、ヒアドキュメントではなくファイル書き込みツールで行う
-- 実行例: `docker compose exec python3 python -m pytest`
+- 実行例: `docker compose exec video-voice-masking python --version`
 
 ## ルール 7: Skills は `.bob` フォルダ内のものを読み込む
 
